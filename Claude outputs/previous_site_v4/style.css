@@ -1,0 +1,294 @@
+@font-face {
+  font-family: "Tenor Sans";
+  src: url("fonts/tenor-sans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* Sampled from logo.jpg, so the image has no visible edge */
+  --mocha: #564a3c;
+  --taupe: #756456;
+  --beige: #e7ded2;
+  --ivory: #f5f1e9;
+
+  /* The whole page is one drawing on a 390 x 900 grid: 1u = 1px on a 390px
+     phone. Artwork and content share the unit, so they always line up. */
+  --u: min(calc(100vw / 390), 1.18px);
+
+  --sans: "Tenor Sans", "Century Gothic", sans-serif;
+  --italic: "Cormorant Garamond", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--mocha);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--mocha);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  min-height: calc(var(--u) * 900);
+  overflow: hidden;
+}
+
+/* The drawing runs 900 units past each side of the phone frame, so wider
+   screens reveal more of it */
+.art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--u) * 2190);
+  max-width: none;
+  height: calc(var(--u) * 900);
+  transform: translateX(-50%);
+}
+
+/* Logo ------------------------------------------------------------------ */
+
+/* Shows the lettering and trims only the empty background above and below it */
+.logo {
+  position: absolute;
+  top: calc(var(--u) * 33);
+  left: 50%;
+  width: calc(var(--u) * 396);
+  aspect-ratio: 1080 / 250;
+  overflow: hidden;
+  /* The lettering sits 2.27% right of centre in the file */
+  transform: translateX(-52.27%);
+  /* Lets the painted light glow through the logo's own mocha background */
+  mix-blend-mode: lighten;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52.2%;
+}
+
+/* Buttons --------------------------------------------------------------- */
+
+.actions {
+  position: relative;
+  display: grid;
+  gap: calc(var(--u) * 13);
+  width: calc(var(--u) * 338);
+  margin: 0 auto;
+  padding-top: calc(var(--u) * 500);
+}
+
+/* A disc of light set into a slim bar with a fine inner line */
+.action {
+  --bar: #fcfaf5;
+  --edge: #cdbfaf;
+  --inner: rgb(117 100 86 / 0.28);
+  --text: var(--mocha);
+  --disc: var(--mocha);
+  --glyph: var(--ivory);
+  --ring: rgb(245 241 233 / 0.42);
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 64) 1fr auto;
+  column-gap: calc(var(--u) * 15);
+  align-items: center;
+  height: calc(var(--u) * 64);
+  padding-right: calc(var(--u) * 24);
+  color: var(--text);
+  text-decoration: none;
+  isolation: isolate;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action--mocha {
+  --bar: var(--mocha);
+  --edge: var(--mocha);
+  --inner: rgb(245 241 233 / 0.34);
+  --text: var(--ivory);
+  --disc: var(--ivory);
+  --glyph: var(--mocha);
+  --ring: rgb(86 74 60 / 0.34);
+}
+
+/* Bar */
+.action::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 4) 0 calc(var(--u) * 4) calc(var(--u) * 12);
+  z-index: -2;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgb(231 222 210 / var(--lit, 0)), transparent 62%),
+    var(--bar);
+  box-shadow: 0 12px 20px -12px rgb(47 39 31 / 0.55);
+}
+
+/* Fine inner line */
+.action::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 8) calc(var(--u) * 4) calc(var(--u) * 8) calc(var(--u) * 16);
+  z-index: -1;
+  border: 1px solid var(--inner);
+  border-radius: 99px;
+}
+
+.disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 64);
+  height: calc(var(--u) * 64);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--disc);
+  color: var(--glyph);
+  box-shadow: 5px 0 12px -6px rgb(47 39 31 / 0.4);
+}
+
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 4);
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+}
+
+.icon {
+  width: calc(var(--u) * 23);
+  height: calc(var(--u) * 23);
+}
+
+.label {
+  display: grid;
+}
+
+.lead {
+  font-family: var(--italic);
+  font-size: max(calc(var(--u) * 16.5), 15px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.name {
+  font-size: calc(var(--u) * 20);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.arrow {
+  width: calc(var(--u) * 19);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.action.is-lit {
+  animation: light 0.7s ease-out;
+}
+
+@keyframes light {
+  from { --lit: 0.85; }
+}
+
+@media (hover: hover) {
+  .action:hover .arrow { transform: translateX(4px); }
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--taupe);
+  outline-offset: 3px;
+  border-radius: 99px;
+}
+
+/* Location and footer --------------------------------------------------- */
+
+.close {
+  position: relative;
+  /* 500 + three buttons and two gaps end at 718 */
+  padding: calc(var(--u) * 88) 16px calc(20px + env(safe-area-inset-bottom));
+  color: var(--ivory);
+  text-align: center;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 18);
+  line-height: 1.3;
+}
+
+.location svg {
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 18);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+footer {
+  margin-top: calc(var(--u) * 20);
+  color: var(--beige);
+  font-family: var(--italic);
+  font-size: max(calc(var(--u) * 16.5), 16px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+footer strong {
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 0.86em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action.is-lit { animation: none; }
+  .arrow { transition: none; }
+}
